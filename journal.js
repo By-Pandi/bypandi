@@ -27,11 +27,33 @@ document.addEventListener('DOMContentLoaded', function () {
     exploration: 'var(--color-red)'
   };
 
+    // ---- Make a link name from each post's title (automatic) ----
+  const usedSlugs = {};
+
+  function makeSlug(title, index) {
+    let base = title
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    if (!base) base = 'entry-' + (index + 1);
+    let slug = base;
+    let n = 2;
+    while (usedSlugs[slug]) {
+      slug = base + '-' + n;
+      n++;
+    }
+    usedSlugs[slug] = true;
+    return slug;
+  }
+
   // ---- Build every post's DOM from the data list ----
-  journalPosts.forEach(function (post) {
+    journalPosts.forEach(function (post, index) {
     const el = document.createElement('div');
     el.className = 'journal-post';
     el.dataset.topic = post.topic;
+    el.dataset.slug = makeSlug(post.title, index);
     el.style.setProperty('--topic-color', topicColors[post.topic] || 'var(--color-black)');
 
     el.innerHTML =
@@ -79,6 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
         feed.classList.add('has-expanded');
         post.classList.add('is-expanded');
         feed.scrollTop = 0;
+        history.replaceState(null, '', '#' + post.dataset.slug);
       });
     });
 
