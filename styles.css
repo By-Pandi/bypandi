@@ -489,7 +489,7 @@ img {
 .project-meta {
   display: flex;
   justify-content: space-between;
-  gap: 200px;
+  gap: 24px;
   color: #666;
   padding-bottom: 16px;
   border-bottom: 1px solid #eee;
@@ -1138,5 +1138,10 @@ img {
 @media (min-width: 1400px) {
   .project-page.page-narrow {
     max-width: 950px;
+  }
+}
+@media (min-width: 701px) {
+  .project-meta {
+    gap: 200px;
   }
 }
