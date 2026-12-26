@@ -1136,3 +1136,8 @@ img {
     font-size: 1.8rem;
   }
 }
+@media (min-width: 1400px) {
+  .project-page.page-narrow {
+    max-width: 950px;
+  }
+}
